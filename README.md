@@ -31,6 +31,9 @@ example callbacks. The engine's source is proprietary and private.
 Statuses: `CREATED → ROUTING → SUBMITTED → SETTLED`. `FAILED` is reachable from `ROUTING` or
 `SUBMITTED`. A settled transfer can later move `REVERSAL_PENDING → REVERSED`.
 
+The full status enum also carries `AWAITING_FUNDING` and `FUNDED`, which the specification scopes
+to the cross-border product and which never occur on a domestic transfer.
+
 Customer PINs are never requested or stored. Wakarail does not hold balances, accept deposits or
 issue e-money. Account numbers are used in memory only: responses carry **masked** accounts, never
 the raw value, and never a reversible fingerprint.
@@ -181,8 +184,9 @@ The default sandbox transport records deliveries without contacting your endpoin
 subscription never calls out. Treat the payloads in [`examples/webhooks/`](examples/webhooks) as the
 exact shape a live subscription sends.
 
-Deliveries are retried on failure and end in a dead-letter state after the configured attempts; the
-attempt history stays queryable rather than being discarded.
+Deliveries are retried on failure and end in a dead-letter state after the configured attempts. The
+attempt history is retained rather than discarded; no endpoint for it is described in this
+repository.
 
 ## Not in this repository
 
